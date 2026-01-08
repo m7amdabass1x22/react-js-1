@@ -9,6 +9,10 @@ export default function App() {
   const PhoneName = useRef();
   const PhonePrice = useRef();
   const PhoneQty = useRef();
+  const editPhonename =useRef();
+  const editPhonePrice = useRef();
+  const editPhoneQty =useRef()
+
   const [phones, setPhones] = useState([
     { name: "iPhone x", price: 450, qty: 3 },
     { name: "iPhone 11", price: 550, qty: 5 },
@@ -21,7 +25,6 @@ export default function App() {
       price: +PhonePrice.current.value,
       qty: +PhoneQty.current.value,
     };
-
     let copy = [...phones];
     copy.push(newPhone);
     setPhones(copy);
@@ -48,19 +51,18 @@ export default function App() {
 
   const saveEdits = (index) => {
     let copy = [...phones];
-    let newPhone = {
-      name: PhoneName.current.value,
-      price: +PhonePrice.current.value,
-      qty: +PhoneQty.current.value,
+    let newEditPhone = {
+      name: editPhonename.current.value ,
+      price: +editPhonePrice.current.value,
+      qty: +editPhoneQty.current.value,
     };
-    copy[phoneIndexToEdit] = newPhone;
+    copy[phoneIndexToEdit] = newEditPhone;
     setPhones(copy);
-      document.getElementById("my_modal_2").close();
+    document.getElementById("my_modal_2").close();
     toast.success("New item added successfully!");
-    PhoneName.current.value = "";
-    PhonePrice.current.value = "";
-    PhoneQty.current.value = "";
-   
+    editPhonename.current.value = "";
+    editPhonePrice.current.value = "";
+    editPhoneQty.current.value = "";
   };
   return (
     <div className="w-full h-dvh flex flex-col  items-center gap-5">
@@ -72,19 +74,19 @@ export default function App() {
             ref={PhoneName}
             className="input w-full"
             type="text"
-            placeholder="enter new phone name"
+            placeholder="enter new item name"
           />
           <input
             ref={PhonePrice}
             className="input w-full"
             type="text"
-            placeholder="enter new phone price"
+            placeholder="enter new item price"
           />
           <input
             ref={PhoneQty}
             className="input w-full"
             type="text"
-            placeholder="enter new phone Qty"
+            placeholder="enter new item Qty"
           />
           <button className="btn btn-success w-20 ml-96 " onClick={addNewPhone}>
             <FaRegSave className="w-5 h-5 hover: translate-transform   duration-300 hover:text-white hover:font-bold  " />
@@ -101,19 +103,19 @@ export default function App() {
         <div className="modal-box flex flex-col gap-3">
           <h3 className="font-bold text-lg">Edit item</h3>
           <input
-            ref={PhoneName}
+            ref={editPhonename}
             className="input w-full"
             type="text"
             placeholder="enter new phone name"
           />
           <input
-            ref={PhonePrice}
+            ref={editPhonePrice}
             className="input w-full"
             type="text"
             placeholder="enter new phone price"
           />
           <input
-            ref={PhoneQty}
+            ref={editPhoneQty}
             className="input w-full"
             type="text"
             placeholder="enter new phone Qty"
@@ -146,7 +148,7 @@ export default function App() {
               <tr key={index}>
                 <th>{index + 1}</th>
                 <th>{el.name}</th>
-                <th>{el.price}</th>
+                <th>{el.price + `` + `$`}</th>
                 <th>{el.qty}</th>
                 <th>{el.price * el.qty}</th>
                 <th className="flex justify-between px-8 gap-3">
@@ -162,9 +164,9 @@ export default function App() {
                     className="btn bg-warning hover:bg-yellow-800 hover:w-15 transition-transform duration-300 ease-in-out hover:scale-110"
                     onClick={() => {
                       let phone = phones[index];
-                      PhoneName.current.value = phone.name;
-                      PhonePrice.current.value = phone.price;
-                      PhoneQty.current.value = phone.qty;
+                      editPhonename.current.value = phone.name;
+                      editPhonePrice.current.value = phone.price;
+                      editPhoneQty.current.value = phone.qty;
                       document.getElementById("my_modal_2").showModal();
                       setPhoneIndexToEdit(index);
                     }}
